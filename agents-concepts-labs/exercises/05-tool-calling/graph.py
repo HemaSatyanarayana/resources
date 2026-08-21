@@ -24,3 +24,12 @@ Then:
 
     uv run pytest exercises/05-tool-calling -v
 """
+from __future__ import annotations
+
+from typing import Literal
+
+from langchain_core.language_models import BaseChatModel
+from langchain_core.messages import ToolMessage
+from langgraph.graph import END, START, MessagesState, StateGraph
+
+from labgraph import add, multiply, search

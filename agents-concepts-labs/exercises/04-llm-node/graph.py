@@ -28,3 +28,30 @@ Then:
 
     uv run pytest exercises/04-llm-node -v
 """
+from __future__ import annotations
+from typing import Literal, TypedDict
+
+from langchain.chat_models import BaseChatModel
+from langchain.messages import SystemMessage
+from langgraph.graph import START,END,StateGraph,MessagesState
+
+CATEGORIES = ("billing", "technical", "general")
+
+CLASSIFIER_PROMPT = (
+    "Classify the user's support request as exactly one of: "
+    "billing, technical, general. Reply with the single word only."
+)
+
+PERSONAS = {
+    "billing": "You are a billing specialist. Be precise about money.",
+    "technical": "You are a support engineer. Be concrete and practical.",
+    "general": "You are a friendly support agent.",
+}
+
+class SupportState(MessagesState):
+    category: str
+
+def make_classifier(model):
+    resp = model.invoke([SystemMessage(CLASSIFIER_PROMPT)])
+
+def build_graph(model:BaseChatModel):
