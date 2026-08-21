@@ -1,0 +1,36 @@
+# Qdrant, the vector database these labs retrieve from.
+#
+#   docker compose up -d        # start it (detached)
+#   docker compose ps           # check it is healthy
+#   docker compose logs -f      # follow logs
+#   docker compose down         # stop it (keeps the volume)
+#   docker compose down -v      # stop it AND wipe stored vectors
+#
+# Once it is up:
+#   - REST + web dashboard:  http://localhost:6333/dashboard
+#   - gRPC (faster client):  localhost:6334
+#
+# The tests do NOT need this. They run against an in-memory Qdrant embedded in
+# the client library. Start this only when you want to `uv run python
+# exercises/03-vector-store/exercise.py` and watch points land in a real server,
+# or poke the dashboard.
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.12.4
+    container_name: rag-labs-qdrant
+    ports:
+      - "6333:6333"   # REST API + dashboard
+      - "6334:6334"   # gRPC API
+    volumes:
+      # Named-path bind so your vectors survive `down`/`up`. Wipe with `down -v`.
+      - ./qdrant_storage:/qdrant/storage
+    environment:
+      # Turn the request log down; flip to INFO to watch queries arrive.
+      QDRANT__LOG_LEVEL: WARN
+    healthcheck:
+      # Qdrant's readiness endpoint. Compose marks the container healthy once
+      # this passes, so `depends_on: condition: service_healthy` would work.
+      test: ["CMD", "sh", "-c", "wget -qO- http://localhost:6333/readyz || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 10

@@ -1,0 +1,22 @@
+[project]
+name = "rag-concepts-labs"
+version = "0.1.0"
+description = "Hands-on RAG labs: build the retrieval pipeline from the chunk up, on Qdrant"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "qdrant-client>=1.12.0",
+    "numpy>=1.26.0",
+    "pytest>=8.3.0",
+    "python-dotenv>=1.0.1",
+    # Only used when you run a lab "for real" against a provider. Tests never
+    # import it — they run on the deterministic fakes in `labrag`.
+    "openai>=1.54.0",
+]
+
+[tool.pytest.ini_options]
+# Makes `labrag` importable from every exercise directory without installing.
+pythonpath = ["."]
+testpaths = ["exercises"]
+# Exercises are briefs you fill in from scratch. Keep output readable.
+addopts = "-q --tb=short"

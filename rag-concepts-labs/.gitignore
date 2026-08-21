@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.sqlite
+*.db
+.verify/
+# Qdrant on-disk local mode (labrag.get_qdrant_client(path=...))
+qdrant_local/
+# Qdrant server storage bind-mount (docker-compose)
+qdrant_storage/
