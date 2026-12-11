@@ -4,6 +4,9 @@ package banking
 
 import "errors"
 
+// NOTE: wrapping with %w needs "fmt". Add that import when you get to
+// Account.Withdraw.
+
 // ErrInsufficientFunds is a sentinel error callers can compare against with
 // errors.Is — even after it has been wrapped with additional context.
 var ErrInsufficientFunds = errors.New("banking: insufficient funds")
@@ -17,9 +20,10 @@ type ValidationError struct {
 
 // Error makes ValidationError satisfy the error interface. Format it as
 // "invalid <Field>: <Reason>", e.g. "invalid amount: must be positive".
-func (e *ValidationError) Error() string {
-	panic("TODO: implement ValidationError.Error")
-}
+//
+// TODO: declare and implement Error — POINTER receiver `e *ValidationError`,
+// no params, returns string. The pointer receiver is what makes
+// *ValidationError (not ValidationError) the error type.
 
 // Account holds a balance in whole cents.
 type Account struct {
@@ -33,19 +37,19 @@ type Account struct {
 //   - If amount > Balance, return an error that WRAPS ErrInsufficientFunds with
 //     context, e.g. fmt.Errorf("withdraw %d: %w", amount, ErrInsufficientFunds).
 //   - Otherwise subtract amount from Balance and return nil.
-func (a *Account) Withdraw(amount int) error {
-	panic("TODO: implement Account.Withdraw")
-}
+//
+// TODO: declare and implement Withdraw — pointer receiver `a *Account`, one
+// int param amount, returns error.
 
 // IsInsufficientFunds reports whether err (or anything it wraps) is
 // ErrInsufficientFunds. Use errors.Is.
-func IsInsufficientFunds(err error) bool {
-	panic("TODO: implement IsInsufficientFunds")
-}
+//
+// TODO: declare and implement IsInsufficientFunds — one error param err,
+// returns bool.
 
 // FieldInError returns the Field of a *ValidationError found anywhere in err's
 // chain, plus true. If there is no ValidationError in the chain, it returns
 // "", false. Use errors.As.
-func FieldInError(err error) (string, bool) {
-	panic("TODO: implement FieldInError")
-}
+//
+// TODO: declare and implement FieldInError — one error param err, returns
+// (string, bool).

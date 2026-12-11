@@ -3,7 +3,7 @@
 A hands-on, test-driven curriculum for mastering Go. Each exercise ships with:
 
 - **A README** explaining the concept, the task, and what "good Go" looks like.
-- **Starter code** with function signatures and `panic("TODO")` bodies for you to implement.
+- **Starter code** that is only doc comments and type declarations: each function has been stripped down to a `// TODO: declare and implement ...` spec, so you write the signature — name, receiver, parameters, results — as well as the body.
 - **A test suite** — implement until `go test` is green.
 - **A reference solution** hidden in a `<details>` block in each README (peek only after trying).
 
@@ -13,7 +13,9 @@ The whole repo is a single Go module (`go-lab`). Every exercise is its own packa
 
 1. Pick an exercise directory, e.g. `exercises/01-fundamentals`.
 2. Read its `README.md`.
-3. Open the starter file (e.g. `fizzbuzz.go`) and replace each `panic("TODO")`.
+3. Open the starter file (e.g. `collections.go`) and turn each `// TODO: declare and implement ...` comment into a real declaration plus its body. The TODO names the parameters and results in prose; translating that into Go syntax is half the exercise.
+   Because the functions don't exist yet, the tests start out failing to *compile* (`undefined: Dedup`) rather than failing an assertion. That's the expected starting point — the compiler is your checklist.
+   Imports are stripped too, since an unused import is a compile error in Go. Add each one as you reach for it.
 4. Run the tests for that exercise:
 
    ```bash

@@ -2,6 +2,9 @@
 // custom marshaling) and the sort package.
 package configjson
 
+// NOTE: you will need "encoding/json", "sort", and "fmt" (for formatting the
+// hex color). Add each import as you reach for it.
+
 // User models a JSON object. Fill in the STRUCT TAGS so it (un)marshals as:
 //
 //	{"name":"Ada","age":36,"email":"ada@x.io","is_admin":true}
@@ -19,20 +22,20 @@ type User struct {
 }
 
 // ParseUser decodes JSON bytes into a User. Return the error from json.Unmarshal.
-func ParseUser(data []byte) (User, error) {
-	panic("TODO: implement ParseUser")
-}
+//
+// TODO: declare and implement ParseUser — one []byte param data, returns
+// (User, error).
 
 // ToJSON encodes u as JSON bytes. Return the error from json.Marshal.
-func ToJSON(u User) ([]byte, error) {
-	panic("TODO: implement ToJSON")
-}
+//
+// TODO: declare and implement ToJSON — one User param u, returns
+// ([]byte, error).
 
 // SortByAge sorts users in place, ascending by Age, breaking ties by Name
 // (ascending). Use sort.Slice.
-func SortByAge(users []User) {
-	panic("TODO: implement SortByAge")
-}
+//
+// TODO: declare and implement SortByAge — one []User param users, no results
+// (it sorts in place).
 
 // HexColor is a 24-bit RGB color. Implement json.Marshaler so it encodes as a
 // JSON string like "#ff8800" (lower-case, always 6 hex digits).
@@ -40,6 +43,7 @@ type HexColor uint32
 
 // MarshalJSON makes HexColor a json.Marshaler.
 // Hint: the returned bytes must include the surrounding quotes, e.g. []byte(`"#ff8800"`).
-func (c HexColor) MarshalJSON() ([]byte, error) {
-	panic("TODO: implement HexColor.MarshalJSON")
-}
+//
+// TODO: declare and implement MarshalJSON — value receiver `c HexColor`, no
+// params, returns ([]byte, error). The name and signature must match
+// json.Marshaler exactly or encoding/json will ignore it.

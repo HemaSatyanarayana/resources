@@ -14,28 +14,22 @@ var ErrEmpty = errors.New("fundamentals: no values provided")
 //   - "Buzz"     if divisible by 5
 //   - "FizzBuzz" if divisible by both
 //   - the decimal number otherwise (e.g. "7")
-func FizzBuzz(n int) []string {
-	panic("TODO: implement FizzBuzz")
-
-}
+//
+// TODO: declare and implement FizzBuzz — one int param n, returns []string.
 
 // Max returns the largest of the provided values. If no values are given it
 // returns ErrEmpty. Use the variadic signature and a range loop.
-func Max(nums ...int) (int, error) {
-	panic("TODO: implement Max")
-
-}
+//
+// TODO: declare and implement Max — variadic int param nums, returns
+// (int, error).
 
 // IsPrime reports whether n is a prime number. Numbers < 2 are not prime.
 // Aim for an O(sqrt(n)) trial-division loop.
-func IsPrime(n int) bool {
-	panic("TODO: implement IsPrime")
-
-}
+//
+// TODO: declare and implement IsPrime — one int param n, returns bool.
 
 // GCD returns the greatest common divisor of a and b using Euclid's algorithm.
 // GCD(0, 0) is defined here as 0.
-func GCD(a, b int) int {
-	panic("TODO: implement GCD")
-
-}
+//
+// TODO: declare and implement GCD — two int params (use the grouped form
+// `a, b int`), returns int.

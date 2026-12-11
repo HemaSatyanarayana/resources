@@ -2,18 +2,23 @@
 // method+wildcard patterns), query params, and JSON responses.
 package httpsvc
 
-import "net/http"
+// NOTE: every declaration below needs "net/http", and ItemHandler also needs
+// "encoding/json". Add those imports yourself — the handler signature is the
+// thing worth memorizing here, so type it out from scratch each time.
+//
+// The handler signature, for reference, is the one net/http calls back into:
+// two params, (w http.ResponseWriter, r *http.Request), and no results. Note
+// that ResponseWriter is an interface (no star) while *http.Request is a
+// pointer.
 
 // HealthHandler writes status 200 and the plain-text body "ok".
-func HealthHandler(w http.ResponseWriter, r *http.Request) {
-	panic("TODO: implement HealthHandler")
-}
+//
+// TODO: declare and implement HealthHandler as a handler func.
 
 // GreetHandler reads the "name" query parameter and writes "Hello, <name>!".
 // If "name" is absent or empty, use "World". Always status 200, plain text.
-func GreetHandler(w http.ResponseWriter, r *http.Request) {
-	panic("TODO: implement GreetHandler")
-}
+//
+// TODO: declare and implement GreetHandler as a handler func.
 
 // Item is the JSON payload returned by ItemHandler.
 type Item struct {
@@ -26,9 +31,8 @@ type Item struct {
 //   - set the "Content-Type" header to "application/json"
 //   - encode this exact item: {ID: 7, Name: "widget", Price: 500}
 //   - default status is 200 (no need to call WriteHeader)
-func ItemHandler(w http.ResponseWriter, r *http.Request) {
-	panic("TODO: implement ItemHandler")
-}
+//
+// TODO: declare and implement ItemHandler as a handler func.
 
 // NewRouter wires the handlers onto an *http.ServeMux using Go 1.22+ method
 // patterns and returns it as an http.Handler:
@@ -37,12 +41,11 @@ func ItemHandler(w http.ResponseWriter, r *http.Request) {
 //	GET /greet         -> GreetHandler
 //	GET /items/{id}    -> EchoIDHandler (see below)
 //	GET /item          -> ItemHandler
-func NewRouter() http.Handler {
-	panic("TODO: implement NewRouter")
-}
+//
+// TODO: declare and implement NewRouter — no params, returns http.Handler.
+// Returning the interface rather than *http.ServeMux is the idiom here.
 
 // EchoIDHandler reads the {id} path wildcard (r.PathValue("id")) and writes
 // "item <id>" as plain text, e.g. "item 42".
-func EchoIDHandler(w http.ResponseWriter, r *http.Request) {
-	panic("TODO: implement EchoIDHandler")
-}
+//
+// TODO: declare and implement EchoIDHandler as a handler func.

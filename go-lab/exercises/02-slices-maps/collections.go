@@ -4,24 +4,28 @@ package collections
 // Reverse returns a new slice with the elements of s in reverse order.
 // The input slice must not be modified.
 func Reverse(s []int) []int {
-	panic("TODO: implement Reverse")
+	var result []int
+	for i := len(s) - 1; i >= 0; i-- {
+		result = append(result, s[i])
+
+	}
+	return result
 }
 
 // Dedup returns a new slice containing the elements of s with duplicates
 // removed, preserving the order of first appearance. Use a map as a set.
-func Dedup(s []int) []int {
-	panic("TODO: implement Dedup")
-}
+//
+// TODO: declare and implement Dedup — one []int param s, returns []int.
 
 // WordCount splits text on whitespace (use strings.Fields) and returns a map
 // from each word to the number of times it appears.
-func WordCount(text string) map[string]int {
-	panic("TODO: implement WordCount")
-}
+//
+// TODO: declare and implement WordCount — one string param text, returns
+// map[string]int. You'll need to add the "strings" import.
 
 // Chunk splits s into consecutive sub-slices of at most size elements.
 // The final chunk may be shorter. If size <= 0, return nil.
 // Example: Chunk([1,2,3,4,5], 2) => [[1,2],[3,4],[5]]
-func Chunk(s []int, size int) [][]int {
-	panic("TODO: implement Chunk")
-}
+//
+// TODO: declare and implement Chunk — params (s []int, size int), returns
+// [][]int.

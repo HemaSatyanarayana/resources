@@ -13,26 +13,29 @@ type Middleware func(http.Handler) http.Handler
 // the OUTERMOST (runs first on the way in, last on the way out).
 //
 //	Chain(h, A, B) behaves like A(B(h)).
-func Chain(h http.Handler, mws ...Middleware) http.Handler {
-	panic("TODO: implement Chain")
-}
+//
+// TODO: declare and implement Chain — params (h http.Handler, mws ...Middleware),
+// returns http.Handler. Note a variadic param must come last.
 
 // RequireAuth returns a Middleware that rejects requests whose "Authorization"
 // header is not exactly "Bearer secret" with status 401 and body "unauthorized".
 // Authorized requests are passed through to next.
-func RequireAuth(next http.Handler) http.Handler {
-	panic("TODO: implement RequireAuth")
-}
+//
+// TODO: declare and implement RequireAuth — one http.Handler param next,
+// returns http.Handler. Its body returns http.HandlerFunc(func(w, r) {...}),
+// the adapter that turns a func into a Handler.
 
 // Recover returns a Middleware that recovers from any panic in next, writing
 // status 500 and body "internal error" instead of crashing the server.
-func Recover(next http.Handler) http.Handler {
-	panic("TODO: implement Recover")
-}
+//
+// TODO: declare and implement Recover — one http.Handler param next, returns
+// http.Handler.
 
 // Count returns a Middleware that increments *hits once per request (before
 // calling next). It is used to prove the chain actually runs the wrapped
 // handler. (Tests call it single-threaded, so no locking is required.)
-func Count(hits *int) Middleware {
-	panic("TODO: implement Count")
-}
+//
+// TODO: declare and implement Count — one *int param hits, returns Middleware
+// (the named type, not the expanded func signature — compare it with
+// RequireAuth above, which has the shape of a Middleware rather than
+// returning one).

@@ -2,10 +2,9 @@
 // request-scoped values — the backbone of well-behaved Go servers.
 package contextx
 
-import (
-	"context"
-	"time"
-)
+// NOTE: you will need the "context" and "time" imports. Add them as you
+// declare each function — by convention ctx context.Context is always the
+// FIRST parameter.
 
 // SumWithContext adds up nums, simulating perItem of work before counting each
 // one. Between items it must respect ctx: if ctx is cancelled or its deadline
@@ -13,9 +12,10 @@ import (
 // If it finishes all items, return the full sum and nil.
 //
 // Use a select over <-ctx.Done() and <-time.After(perItem).
-func SumWithContext(ctx context.Context, nums []int, perItem time.Duration) (int, error) {
-	panic("TODO: implement SumWithContext")
-}
+//
+// TODO: declare and implement SumWithContext — params
+// (ctx context.Context, nums []int, perItem time.Duration), returns
+// (int, error).
 
 // ctxKey is an UNEXPORTED type used for context value keys. Using a private
 // type prevents key collisions with other packages — never use a bare string.
@@ -24,15 +24,15 @@ type ctxKey int
 const requestIDKey ctxKey = 0
 
 // WithRequestID returns a copy of ctx carrying the given request id.
-func WithRequestID(ctx context.Context, id string) context.Context {
-	panic("TODO: implement WithRequestID")
-}
+//
+// TODO: declare and implement WithRequestID — params
+// (ctx context.Context, id string), returns context.Context.
 
 // RequestID extracts the request id previously stored with WithRequestID.
 // If none is present, it returns ("", false).
-func RequestID(ctx context.Context) (string, bool) {
-	panic("TODO: implement RequestID")
-}
+//
+// TODO: declare and implement RequestID — one context.Context param ctx,
+// returns (string, bool).
 
 // Race runs work in a goroutine and returns whichever happens first:
 //   - work finishes -> (its result, nil)
@@ -41,6 +41,8 @@ func RequestID(ctx context.Context) (string, bool) {
 // Use a result channel and a select. (The goroutine may keep running after a
 // ctx cancellation; that's acceptable for this exercise — make the channel
 // buffered so the goroutine never blocks forever.)
-func Race(ctx context.Context, work func() int) (int, error) {
-	panic("TODO: implement Race")
-}
+//
+// TODO: declare and implement Race — params
+// (ctx context.Context, work func() int), returns (int, error). Note the
+// func-typed parameter: `work func() int` is a param named work whose type is
+// "func taking nothing, returning int".

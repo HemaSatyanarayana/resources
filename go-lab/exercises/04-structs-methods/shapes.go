@@ -11,14 +11,14 @@ type Rectangle struct {
 }
 
 // Area returns width * height. Use a VALUE receiver — Area doesn't mutate.
-func (r Rectangle) Area() float64 {
-	panic("TODO: implement Rectangle.Area")
-}
+//
+// TODO: declare and implement Area — value receiver `r Rectangle`, no params,
+// returns float64.
 
 // Perimeter returns 2 * (width + height).
-func (r Rectangle) Perimeter() float64 {
-	panic("TODO: implement Rectangle.Perimeter")
-}
+//
+// TODO: declare and implement Perimeter — value receiver `r Rectangle`, no
+// params, returns float64.
 
 // Circle is defined by its radius.
 type Circle struct {
@@ -26,14 +26,15 @@ type Circle struct {
 }
 
 // Area returns π r². Use math.Pi.
-func (c Circle) Area() float64 {
-	panic("TODO: implement Circle.Area")
-}
+//
+// TODO: declare and implement Area — value receiver `c Circle`, no params,
+// returns float64. Note this is a second method named Area: method names only
+// have to be unique per receiver type.
 
 // Perimeter returns the circumference, 2πr.
-func (c Circle) Perimeter() float64 {
-	panic("TODO: implement Circle.Perimeter")
-}
+//
+// TODO: declare and implement Perimeter — value receiver `c Circle`, no
+// params, returns float64.
 
 // Counter accumulates a running total. Its zero value (count 0) is ready to use.
 type Counter struct {
@@ -42,19 +43,19 @@ type Counter struct {
 
 // Inc increases the counter by 1. It MUST use a pointer receiver so the change
 // is visible to the caller.
-func (c *Counter) Inc() {
-	panic("TODO: implement Counter.Inc")
-}
+//
+// TODO: declare and implement Inc — POINTER receiver `c *Counter`, no params,
+// no results.
 
 // Add increases the counter by n (pointer receiver).
-func (c *Counter) Add(n int) {
-	panic("TODO: implement Counter.Add")
-}
+//
+// TODO: declare and implement Add — pointer receiver `c *Counter`, one int
+// param n, no results.
 
 // Value returns the current count (value receiver is fine — read only).
-func (c Counter) Value() int {
-	panic("TODO: implement Counter.Value")
-}
+//
+// TODO: declare and implement Value — value receiver `c Counter`, no params,
+// returns int.
 
 // Box embeds a Rectangle and adds a Label. Because Rectangle is embedded
 // (no field name), its Area/Perimeter methods are promoted to Box.
@@ -66,6 +67,6 @@ type Box struct {
 // Describe returns a string like "crate: 6.00" where the number is the Box's
 // area, formatted with two decimals. Demonstrate that b.Area() works via
 // promotion — do NOT redeclare Area on Box.
-func (b Box) Describe() string {
-	panic("TODO: implement Box.Describe")
-}
+//
+// TODO: declare and implement Describe — value receiver `b Box`, no params,
+// returns string.

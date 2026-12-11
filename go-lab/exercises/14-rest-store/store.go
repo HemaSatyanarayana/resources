@@ -3,10 +3,11 @@
 // service's persistence + transport layers, minus a database.
 package store
 
-import (
-	"net/http"
-	"sync"
-)
+import "sync"
+
+// NOTE: NewRouter needs "net/http" and "encoding/json" (plus "strconv" for
+// parsing the {id} wildcard), and List needs "sort". Add those imports as you
+// get to them.
 
 // Task is a single to-do item.
 type Task struct {
@@ -25,30 +26,30 @@ type Store struct {
 
 // NewStore returns a ready-to-use Store. (Remember: a nil map panics on write,
 // so initialize the map here.)
-func NewStore() *Store {
-	panic("TODO: implement NewStore")
-}
+//
+// TODO: declare and implement NewStore — no params, returns *Store. A
+// constructor returning a pointer, named New<Type>, is the Go convention.
 
 // Create inserts a new task with the given title (Done=false), assigns it the
 // next ID, and returns the stored task.
-func (s *Store) Create(title string) Task {
-	panic("TODO: implement Store.Create")
-}
+//
+// TODO: declare and implement Create — pointer receiver `s *Store`, one string
+// param title, returns Task.
 
 // Get returns the task with id, and whether it existed. Use an RLock (read).
-func (s *Store) Get(id int) (Task, bool) {
-	panic("TODO: implement Store.Get")
-}
+//
+// TODO: declare and implement Get — pointer receiver `s *Store`, one int param
+// id, returns (Task, bool) — the comma-ok shape.
 
 // List returns all tasks sorted by ascending ID.
-func (s *Store) List() []Task {
-	panic("TODO: implement Store.List")
-}
+//
+// TODO: declare and implement List — pointer receiver `s *Store`, no params,
+// returns []Task.
 
 // Delete removes the task with id and reports whether it existed.
-func (s *Store) Delete(id int) bool {
-	panic("TODO: implement Store.Delete")
-}
+//
+// TODO: declare and implement Delete — pointer receiver `s *Store`, one int
+// param id, returns bool.
 
 // NewRouter builds the REST API over s and returns it as an http.Handler:
 //
@@ -58,6 +59,7 @@ func (s *Store) Delete(id int) bool {
 //	DELETE /tasks/{id}                         -> 204, or 404
 //
 // Malformed IDs or bodies should return 400.
-func NewRouter(s *Store) http.Handler {
-	panic("TODO: implement NewRouter")
-}
+//
+// TODO: declare and implement NewRouter — one *Store param s, returns
+// http.Handler. It takes the store as a plain param rather than hanging off
+// it as a method: transport depends on storage, not the reverse.

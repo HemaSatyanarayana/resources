@@ -10,9 +10,9 @@ import "sync"
 // Trick: pre-allocate the result slice and have each goroutine write to its own
 // index. Distinct indices don't race, so no mutex is needed — but you DO need a
 // WaitGroup to know when all goroutines are done.
-func ParallelSquare(nums []int) []int {
-	panic("TODO: implement ParallelSquare")
-}
+//
+// TODO: declare and implement ParallelSquare — one []int param nums, returns
+// []int.
 
 // SafeCounter is a counter safe for concurrent use. Its zero value is ready.
 type SafeCounter struct {
@@ -21,14 +21,15 @@ type SafeCounter struct {
 }
 
 // Inc increments the counter under the lock.
-func (c *SafeCounter) Inc() {
-	panic("TODO: implement SafeCounter.Inc")
-}
+//
+// TODO: declare and implement Inc — POINTER receiver `c *SafeCounter`, no
+// params, no results. (A mutex must never be copied, so these methods cannot
+// take a value receiver.)
 
 // Value returns the current count under the lock.
-func (c *SafeCounter) Value() int {
-	panic("TODO: implement SafeCounter.Value")
-}
+//
+// TODO: declare and implement Value — pointer receiver `c *SafeCounter`, no
+// params, returns int.
 
 // ConcurrentSum sums nums using `workers` goroutines. Send each number onto a
 // jobs channel; each worker adds what it receives to a partial total and, when
@@ -36,6 +37,6 @@ func (c *SafeCounter) Value() int {
 // channel. The caller sums the partials.
 //
 // If workers <= 0, treat it as 1.
-func ConcurrentSum(nums []int, workers int) int {
-	panic("TODO: implement ConcurrentSum")
-}
+//
+// TODO: declare and implement ConcurrentSum — params (nums []int, workers int),
+// returns int.
